@@ -16,13 +16,13 @@ RUN git clone --single-branch --branch main https://github.com/morague/weetags.g
 
 WORKDIR /app
 RUN uv sync --group server --locked --no-install-project --no-editable
-RUN uv sync --group server --locked --no-editable
+RUN uv sync --group server --locked
 
 # !!!! RUNTIME !!!!
-FROM python:3.13.17-alpine3.24
+FROM builder
 COPY --from=builder /app/.venv /app/.venv
 COPY --from=builder /app/weetags /app/weetags
 
 WORKDIR /app
-ENTRYPOINT ["/app/.venv/bin/sanic", "weetags.server.asgi:app", "--no-motd"]
+ENTRYPOINT [".venv/bin/sanic", "weetags.server.asgi:app", "--no-motd"]
 CMD ["--host=0.0.0.0", "--port=8000"]

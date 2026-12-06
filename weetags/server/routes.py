@@ -30,6 +30,10 @@ alterationbp = Blueprint("alteration", "/", version="v1")
 async def favicon(request: Request) -> HTTPResponse:
     return empty()
 
+@basebp.get("/service_worker.js")
+async def ignore_sw(request: Request) -> HTTPResponse:
+    return empty(status=204)
+
 @weetagsbp.route("/", methods=["GET"])
 async def index(request: Request) -> JSONResponse:
     return json({"status": "success", "data": request.app.config.APIS})
