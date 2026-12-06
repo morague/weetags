@@ -30,7 +30,7 @@ alterationbp = Blueprint("alteration", "/", version="v1")
 async def favicon(request: Request) -> HTTPResponse:
     return empty()
 
-@basebp.get("/service_worker.js")
+@basebp.get("/service-worker.js")
 async def ignore_sw(request: Request) -> HTTPResponse:
     return empty(status=204)
 
